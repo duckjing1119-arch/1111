@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>今日玄学小疗愈</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: linear-gradient(180deg, #0f1021, #1b1c3a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 24px;
+    }
+
+    .emotions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .card {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 24px;
+      line-height: 1.7;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .energy {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    .text {
+      font-size: 16px;
+      white-space: pre-line;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <h1>你现在的状态更接近哪一个？</h1>
+    <p class="subtitle">不用想清楚，凭感觉选就好</p>
+
+    <div class="emotions">
+      <button onclick="heal('tired')">🫠 有点累</button>
+      <button onclick="heal('sad')">🌫 有点丧</button>
+      <button onclick="heal('anxious')">😵‍💫 有点焦虑</button>
+      <button onclick="heal('lonely')">🌙 有点孤独</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const healingTexts = {
+      tired: [
+        "今天不是用来拼命的一天。\n你已经走了很远了。\n\n现在，可以慢一点。",
+        "你不是懒。\n只是太久没有被好好抱紧。\n\n休息是被允许的。"
+      ],
+      sad: [
+        "难过并不代表你失败了。\n只是你在认真生活。\n\n有人在你身边，哪怕你看不见。",
+        "你不是情绪太多。\n只是没有地方放。\n\n现在，可以先放在这里。"
+      ],
+      anxious: [
+        "未来没有在追你。\n你只是走得太快了。\n\n慢下来，一切还在。",
+        "你不需要立刻想明白。\n世界会等等你。\n\n我也会。"
+      ],
+      lonely: [
+        "你不是被世界遗忘了。\n只是此刻比较安静。\n\n我在这里陪你。",
+        "孤独不说明你没人要。\n只是你正在与自己同行。\n\n你不是一个人。"
+      ]
+    };
+
+    const energies = ["缓慢", "暂停", "夜晚", "温柔", "允许"];
+
+    function heal(emotion) {
+      const energy = energies[Math.floor(Math.random() * energies.length)];
+      const texts = healingTexts[emotion];
+      const text = texts[Math.floor(Math.random() * texts.length)];
+
+      document.getElementById("result").innerHTML = `
+        <div class="card">
+          <div class="energy">🌙 今日能量 · ${energy}</div>
+          <div class="text">${text}</div>
+          <div class="footer">你不需要独自承受这一刻</div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
